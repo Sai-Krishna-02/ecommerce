@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Online Shopping</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6fa;
+            color: #222;
+        }
+
+        /* Header */
+        header {
+            background: #172337;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .search-box {
+            display: flex;
+            width: 45%;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            outline: none;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            border: none;
+            background: #ffcc00;
+            cursor: pointer;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            display: flex;
+            justify-content: center;
+            gap: 45px;
+            padding: 16px;
+            box-shadow: 0 2px 5px #00000012;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #2874f0;
+        }
+
+        /* Banner */
+        .banner {
+            margin: 25px auto;
+            width: 90%;
+            min-height: 280px;
+            background: linear-gradient(120deg, #172337, #3566a5);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        .banner h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .banner button {
+            padding: 12px 25px;
+            background: #ffcc00;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .banner-icon {
+            font-size: 100px;
+        }
+
+        /* Categories */
+        .container {
+            width: 90%;
+            margin: 35px auto;
+        }
+
+        .section-title {
+            margin-bottom: 22px;
+            font-size: 25px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .category .emoji {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .category h3 {
+            font-size: 17px;
+        }
+
+        /* Products */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .product img {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .product h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #159447;
+            font-weight: bold;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .product button {
+            background: #2874f0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .product button:hover {
+            background: #1556bd;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            background: #172337;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            margin: 8px;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                width: 100%;
+                order: 3;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .categories,
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 450px) {
+            .categories,
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .banner h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">ShopEase</div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search for products...">
+            <button>Search</button>
+        </div>
+
+        <div class="header-links">
+            <a href="#">Login</a>
+            <a href="#">Cart 🛒</a>
+        </div>
+
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#offers">Offers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Banner -->
+    <section class="banner" id="offers">
+
+        <div>
+            <h1>Big Shopping Days!</h1>
+
+            <p>
+                Discover amazing products at exciting prices.
+                Shop your favourite brands today!
+            </p>
+
+            <button>Shop Now</button>
+        </div>
+
+        <div class="banner-icon">🛍️</div>
+
+    </section>
+
+    <!-- Categories -->
+    <section class="container" id="categories">
+
+        <h2 class="section-title">Shop By Category</h2>
+
+        <div class="categories">
+
+            <div class="category">
+                <div class="emoji">📱</div>
+                <h3>Electronics</h3>
+            </div>
+
+            <div class="category">
+                <div class="emoji">👕</div>
+                <h3>Fashion</h3>
+            </div>
+
+            <div class="category">
+                <div class="emoji">👟</div>
+                <h3>Footwear</h3>
+            </div>
+
+            <div class="category">
+                <div class="emoji">⌚</div>
+                <h3>Accessories</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Products -->
+    <section class="container" id="products">
+
+        <h2 class="section-title">Featured Products</h2>
+
+        <div class="products">
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30d?w=500"
+                     alt="Headphones">
+
+                <h3>Wireless Headphones</h3>
+                <p class="price">₹1,499</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+                     alt="Watch">
+
+                <h3>Smart Watch</h3>
+                <p class="price">₹2,499</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+                     alt="Shoes">
+
+                <h3>Running Shoes</h3>
+                <p class="price">₹1,999</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500"
+                     alt="Camera">
+
+                <h3>Digital Camera</h3>
+                <p class="price">₹8,999</p>
+                <button>Add to Cart</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+
+        <h2>ShopEase</h2>
+
+        <p>Your favourite online shopping destination.</p>
+
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>
